@@ -1845,6 +1845,7 @@
       }
       if(!s.markerOn){ s.marker.addTo(pilotMapLayers.cmp); s.markerOn = true; }
       s.marker.setLatLng([lat, lon]);
+      s.curAlt = alt;
       shown.push(s);
       // Cauda: pontos em índices FIXOS (múltiplos do stride) + ponta interpolada no começo e no fim,
       // assim o desenho não "treme" quando a janela anda (antes a amostragem mudava a cada quadro)
@@ -1865,7 +1866,7 @@
     const ready = cmpAll.ready && cmpAll.date === cmpDate;
     const everyone = ready ? Object.values(cmpAll.pilots).map(pg => cmpScoreAt(pg, cmpT)).filter(v => v !== null) : [];
     shown.forEach(s => {
-      const nm = escapeHtml(cmpShortName(s.name));
+      const nm = escapeHtml(cmpShortName(s.name)) + (typeof s.curAlt === 'number' ? ` · ${s.curAlt} m` : '');
       const mine = ready ? cmpScoreAt(cmpAll.pilots[String(s.id)], cmpT) : null;
       if(mine === null){ s.marker.setTooltipContent(nm); return; }
       let pos = 1;
